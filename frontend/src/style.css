@@ -1,0 +1,94 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24292f;
+  background: #f5f6f8;
+  font-synthesis: none;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #f5f6f8; }
+button { font: inherit; }
+button:focus-visible { outline: 2px solid #3c6e9f; outline-offset: 3px; }
+
+.app-shell { width: min(1280px, 100%); margin: 0 auto; padding: 28px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid #dfe3e8; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 6px; font-size: 30px; font-weight: 650; letter-spacing: normal; }
+h2 { margin-bottom: 0; font-size: 18px; font-weight: 600; }
+.subtitle, .muted { color: #667085; }
+.subtitle { margin-bottom: 0; font-size: 14px; }
+.controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.connection { display: inline-flex; align-items: center; gap: 7px; color: #667085; font-size: 13px; }
+.connection.online { color: #237a57; }
+.status-dot { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: #b54708; }
+.online .status-dot { background: #2e7d5b; }
+.primary-button { border: 1px solid #3c6e9f; border-radius: 6px; padding: 9px 14px; color: #fff; background: #3c6e9f; cursor: pointer; }
+.primary-button:hover { background: #2f5d88; border-color: #2f5d88; }
+.primary-button:disabled { opacity: .55; cursor: wait; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.summary-card, .sensor-card, .panel { border: 1px solid #dfe3e8; background: #fff; border-radius: 8px; }
+.summary-card { padding: 15px 17px; display: flex; flex-direction: column; gap: 7px; }
+.summary-card span { color: #667085; font-size: 12px; }
+.summary-card strong { font-size: 21px; font-weight: 600; }
+.normal-text { color: #237a57; }
+.alert-text { color: #b42318; }
+
+.error-banner { padding: 11px 14px; border: 1px solid #e5a39d; border-radius: 6px; color: #8f251f; background: #fff5f4; }
+.sensor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.sensor-card { padding: 18px; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s; }
+.sensor-card:hover { border-color: #b7c3d0; }
+.sensor-card.selected { border-color: #3c6e9f; }
+.sensor-card.has-alert { border-color: #c94b4b; }
+.sensor-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #344054; font-size: 14px; }
+.status-badge { padding: 4px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.status-badge.normal { color: #237a57; background: #eaf5ef; }
+.status-badge.alert { color: #b42318; background: #fff0ee; }
+.status-badge.no_data { color: #8a5a12; background: #fff6e5; }
+.sensor-value { margin: 20px 0 7px; color: #1d2939; font: 600 32px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: normal; }
+.sensor-value small { color: #667085; font-size: 14px; font-weight: 400; }
+.sensor-meta, .threshold { color: #667085; font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.threshold { margin-top: 13px; color: #475467; }
+
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); gap: 18px; }
+.panel { padding: 20px; min-width: 0; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.muted { font-size: 12px; }
+.chart { display: block; width: 100%; height: auto; min-height: 230px; border: 1px solid #e4e7ec; border-radius: 6px; background: #fbfcfd; }
+.chart-line { fill: none; stroke: #3c6e9f; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { fill: #3c6e9f; }
+.threshold-line { stroke: #b54708; stroke-width: 1; stroke-dasharray: 5 5; opacity: .55; }
+.chart-label { fill: #667085; font: 11px Arial, Helvetica, sans-serif; }
+.chart-empty { min-height: 230px; display: grid; place-items: center; }
+.empty-state { color: #667085; padding: 20px 0; font-size: 13px; }
+.alert-count { display: grid; place-items: center; min-width: 27px; height: 27px; border-radius: 50%; color: #b42318; background: #fff0ee; font-size: 12px; font-weight: 600; }
+.alert-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; max-height: 330px; overflow: auto; }
+.alert-list li { display: flex; gap: 10px; padding: 11px; border: 1px solid #f0c8c4; border-radius: 6px; background: #fff7f6; }
+.alert-list p { margin-bottom: 5px; color: #8f251f; font-size: 13px; line-height: 1.45; }
+.alert-list small { color: #667085; font-size: 11px; }
+.alert-marker { flex: 0 0 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: #c94b4b; }
+.footer { margin-top: 22px; color: #667085; font-size: 12px; text-align: center; }
+
+.threshold-panel { margin-bottom: 18px; padding: 17px 20px; }
+.threshold-panel .panel-heading { align-items: center; margin-bottom: 14px; }
+.threshold-form { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.threshold-form label { display: flex; flex-direction: column; gap: 6px; color: #475467; font-size: 12px; }
+.threshold-form input { width: 160px; padding: 8px 10px; border: 1px solid #cfd4dc; border-radius: 5px; color: #24292f; background: #fff; font: 14px Arial, Helvetica, sans-serif; }
+.threshold-form input:focus { border-color: #3c6e9f; outline: 2px solid #dbeafe; }
+.form-hint { margin: 12px 0 0; color: #667085; font-size: 12px; }
+.success-text { padding-bottom: 9px; color: #237a57; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .app-shell { padding: 20px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .sensor-grid, .content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .controls { align-items: flex-start; flex-direction: column; }
+  .threshold-form label { width: 100%; }
+  .threshold-form input { width: 100%; }
+}

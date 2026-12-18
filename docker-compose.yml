@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cps_monitor
+      POSTGRES_USER: cps
+      POSTGRES_PASSWORD: cps
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cps -d cps_monitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://cps:cps@db:5432/cps_monitor
+      SIMULATION_AUTOSTART: "true"
+      SIMULATION_INTERVAL: "1.0"
+      RETENTION_DAYS: "7"
+      RETENTION_INTERVAL_SECONDS: "3600"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
